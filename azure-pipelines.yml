@@ -47,16 +47,15 @@ steps:
     targetPath: '$(Build.ArtifactStagingDirectory)\nupkgs'
     artifact: 'nwebsec-$(Build.BuildID)'
 
-# NuGet push disabled while we verify the build. To publish to a private Azure Artifacts feed,
-# uncomment and set <feed> (e.g. 'MyFeed' or 'MyProject/MyFeed').
-#- task: NuGetAuthenticate@1
-#  condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
-#
-#- task: DotNetCoreCLI@2
-#  condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
-#  displayName: 'dotnet nuget push'
-#  inputs:
-#    command: push
-#    packagesToPush: '$(Build.ArtifactStagingDirectory)\nupkgs\*.nupkg'
-#    nuGetFeedType: internal
-#    publishVstsFeed: '<feed>'
+- task: NuGetAuthenticate@1
+  condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
+  displayName: 'NuGet authenticate'
+
+- task: DotNetCoreCLI@2
+  condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
+  displayName: 'dotnet nuget push'
+  inputs:
+    command: push
+    packagesToPush: '$(Build.ArtifactStagingDirectory)\nupkgs\*.nupkg'
+    nuGetFeedType: internal
+    publishVstsFeed: 'NWebsec/NWebsec'
