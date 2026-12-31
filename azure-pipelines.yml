@@ -47,6 +47,14 @@ steps:
     targetPath: '$(Build.ArtifactStagingDirectory)\nupkgs'
     artifact: 'nwebsec-$(Build.BuildID)'
 
+# The Azure Artifacts credential provider used for the push needs the .NET 6 runtime.
+- task: UseDotNet@2
+  condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
+  displayName: '.NET 6 runtime (credential provider)'
+  inputs:
+    version: '6.x'
+    packageType: runtime
+
 - task: NuGetAuthenticate@1
   condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
   displayName: 'NuGet authenticate'
