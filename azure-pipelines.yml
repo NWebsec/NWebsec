@@ -59,11 +59,7 @@ steps:
   condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
   displayName: 'NuGet authenticate'
 
-- task: DotNetCoreCLI@2
+# --skip-duplicate: versions already in the feed (or deleted from it) are skipped instead of failing the build.
+- script: dotnet nuget push $(Build.ArtifactStagingDirectory)\nupkgs\*.nupkg --source https://pkgs.dev.azure.com/klings/NWebsec/_packaging/NWebsec/nuget/v3/index.json --api-key az --skip-duplicate
   condition: and(succeeded(), in(variables['Build.SourceBranchName'], 'master', 'beta', 'rc'))
   displayName: 'dotnet nuget push'
-  inputs:
-    command: push
-    packagesToPush: '$(Build.ArtifactStagingDirectory)\nupkgs\*.nupkg'
-    nuGetFeedType: internal
-    publishVstsFeed: 'NWebsec/NWebsec'
