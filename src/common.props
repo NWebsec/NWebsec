@@ -17,7 +17,7 @@
   <!-- NuGet stuff-->
   <PropertyGroup>
     <Authors>André N. Klingsheim</Authors>
-    <PackageIconUrl>https://nwebseccdn.blob.core.windows.net/nugeticon/nwebsec_nuget.png</PackageIconUrl>
+    <PackageIcon>nwebsec_nuget.jpeg</PackageIcon>
     <PackageProjectUrl>https://docs.nwebsec.com/</PackageProjectUrl>
     <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
@@ -25,5 +25,9 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)nwebsec_nuget.jpeg" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 
 </Project>
